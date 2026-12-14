@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darss</title>
+<meta name="description" content="Mes cours : écouter les enregistrements et relire les fiches résumé.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12392f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#12392f;--g2:#1c5546;--acc:#e0a526;--bg:light-dark(#f7f6f2,#0d1a16);--card:light-dark(#fff,#15241f);--ink:light-dark(#17201c,#e9efe9);--mute:light-dark(#5b6762,#a3b2ab);--line:light-dark(#e3e6e1,#24362f);--soft:light-dark(#eaf2ee,#173029)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff;padding:22px 0 26px}
+header .wrap{display:flex;align-items:center;gap:14px}
+header h1{font-size:30px;font-weight:600;flex:1}
+header h1 small{display:block;font:500 14px/1.4 "Instrument Sans",sans-serif;opacity:.8;margin-top:4px}
+.ic{background:rgba(255,255,255,.12);color:#fff;width:44px;padding:0;display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+.back{background:none;color:#fff;padding:0 8px 0 0;font-weight:600}
+</style>
+<header><div class="wrap">
+  <button class="back" id="back" hidden aria-label="Retour à la liste">‹ Cours</button>
+  <h1 id="htitle">Darss<small id="hsub">Mes cours, à écouter et à relire</small></h1>
+  <button class="ic" id="gear" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div></header>
+
+<style>
+main{padding:20px 0 60px}
+.lock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:8px}
+.lock h2{font-size:24px;margin-bottom:8px}
+.lock ol{padding-left:20px;margin:12px 0}
+.lock li{margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+input[type=password],input[type=search]{flex:1 1 220px;min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 14px;font-size:16px}
+.pri{background:var(--g);color:#fff}
+.sec{background:var(--soft);color:var(--ink)}
+.msg{color:var(--mute);font-size:14px;margin-top:10px}
+.err{color:#c0392b}
+</style>
+<main class="wrap">
+<section class="lock" id="lock" hidden>
+  <h2>Accès privé</h2>
+  <p>Les cours sont dans ton dépôt privé <b>darss-cours</b>. Colle ton jeton GitHub une seule fois : il reste uniquement sur cet appareil.</p>
+  <ol>
+    <li><a href="https://github.com/settings/personal-access-tokens/new?name=darss&description=Lecture%20des%20cours%20darss&target_name=bhad92&contents=read&expires_in=none" target="_blank" rel="noopener">Crée un jeton « fine-grained »</a>.</li>
+    <li>Dans « Repository access », choisis <b>Only select repositories</b> puis <b>darss-cours</b>.</li>
+    <li>Dans « Permissions », mets <b>Contents : Read-only</b>, puis génère le jeton et copie-le ici.</li>
+  </ol>
+  <form class="row" id="tokForm"><input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" aria-label="Jeton GitHub"><button class="pri">Ouvrir</button></form>
+  <p class="msg" id="lockMsg"></p>
+</section>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--soft);color:var(--ink);min-height:38px;padding:0 14px;font-weight:500;border-radius:99px}
+.chip[aria-pressed=true]{background:var(--g);color:#fff}
+.list{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.item:hover{border-color:var(--g2)}
+.day{background:var(--g);color:#fff;border-radius:10px;text-align:center;padding:8px 0;line-height:1.1}
+.day b{display:block;font:600 24px Literata,serif}
+.day span{font-size:12px;text-transform:lowercase}
+.item h3{font-size:19px;margin-bottom:4px}
+.meta{font-size:13.5px;color:var(--mute);display:flex;gap:6px 12px;flex-wrap:wrap}
+.tag{background:var(--soft);border-radius:99px;padding:1px 9px;color:var(--ink)}
+.tag.k{background:var(--acc);color:#1d1503}
+.item p{margin:6px 0 0;font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+</style>
+<section id="home" hidden>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Chercher un cours, un mot de la fiche…" aria-label="Chercher">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="list" id="list"></div>
+  <p class="msg" id="homeMsg"></p>
+</section>
+
+<style>
+.player{background:var(--g);color:#fff;border-radius:16px;padding:18px;margin-bottom:18px}
+.player audio{width:100%;margin-top:8px}
+.ptop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.speeds{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.speeds button{background:rgba(255,255,255,.12);color:#fff;min-height:36px;padding:0 12px}
+.speeds button[aria-pressed=true]{background:var(--acc);color:#1d1503}
+.load{background:var(--acc);color:#1d1503}
+.prog{font-size:14px;opacity:.85}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fiche{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.fiche h1{font-size:28px;color:light-dark(var(--g),#9fd4c2);margin-bottom:4px}
+.fiche .sub{color:var(--mute);font-size:14px;border-bottom:2px solid var(--g2);padding-bottom:10px;margin:0 0 14px}
+.fiche h2{font-size:20px;color:light-dark(var(--g),#9fd4c2);margin:22px 0 8px}
+.fiche p,.fiche li{font-size:16.5px}
+.fiche ul{padding-left:20px;margin:6px 0}
+.fiche li{margin:5px 0}
+.fiche li::marker{color:var(--g2)}
+.fiche blockquote{margin:12px 0;background:var(--soft);border-left:4px solid var(--g2);border-radius:0 10px 10px 0;padding:10px 14px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<section id="detail" hidden>
+  <div class="player">
+    <div class="ptop"><span id="pinfo">Enregistrement</span><span class="prog" id="pprog"></span></div>
+    <button class="load" id="loadBtn">▶ Charger et écouter</button>
+    <audio id="aud" controls preload="metadata" hidden></audio>
+    <div class="speeds" id="speeds" hidden></div>
+  </div>
+  <div class="acts">
+    <button class="sec" id="pdfBtn">Ouvrir la fiche PDF</button>
+    <button class="sec" id="offBtn">Garder hors connexion</button>
+    <button class="sec" id="doneBtn">Marquer comme écouté</button>
+  </div>
+  <article class="fiche" id="fiche"></article>
+  <p class="note">Fiche établie d'après une transcription automatique : à vérifier avec l'audio.</p>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:22px;max-width:min(460px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{font-size:22px;margin-bottom:10px}
+</style>
+<dialog id="dlg">
+  <h2>Réglages</h2>
+  <p class="msg" id="setMsg"></p>
+  <div class="row"><button class="sec" id="clearCache">Vider les cours hors connexion</button></div>
+  <div class="row"><button class="sec" id="logout">Oublier le jeton sur cet appareil</button></div>
+  <div class="row"><button class="pri" id="closeDlg">Fermer</button></div>
+</dialog>
+
+<script>
+{
+const REPO="bhad92/darss-cours", TOK="darss-token", ST="darss-state-v1", CACHE="darss-data";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let token=ls.get(TOK)||"", data=null, filter="Tous", cur=null, audioUrl=null;
+const state=(()=>{try{return JSON.parse(ls.get(ST))||{}}catch(e){return{}}})(); // {id:{pos,dur,done}}
+const saveState=()=>ls.set(ST,JSON.stringify(state));
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const fdate=d=>{const[y,m,j]=d.split("-").map(Number);return{j,m:MOIS[m-1],y,long:new Date(y,m-1,j).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}};
+
+// Lecture du dépôt privé (cache local d'abord pour les gros fichiers, réseau sinon)
+async function gh(path,{type="text",keep=false,onProg}={}){
+  const key="https://darss.local/"+path, cache=await caches.open(CACHE).catch(()=>null);
+  const net=async()=>{
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${path.split("/").map(encodeURIComponent).join("/")}`,{cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github.raw+json"}});
+    if(r.status===401||r.status===403||r.status===404){const e=new Error("auth");e.code=r.status;throw e}
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    let blob;
+    if(onProg&&r.body){const rd=r.body.getReader(),parts=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;onProg(n)}blob=new Blob(parts)}
+    else blob=await r.blob();
+    if(cache&&(keep||type==="text"))cache.put(key,new Response(blob)).catch(()=>{});
+    return blob;
+  };
+  let blob;
+  if(type==="text"){try{blob=await net()}catch(e){if(e.message==="auth")throw e;const c=cache&&await cache.match(key);if(!c)throw e;blob=await c.blob()}}
+  else{const c=cache&&await cache.match(key);blob=c?await c.blob():await net()}
+  return type==="text"?blob.text():blob;
+}
+async function inCache(path){try{const c=await caches.open(CACHE);return !!(await c.match("https://darss.local/"+path))}catch(e){return false}}
+
+// Mini-markdown des fiches (# ## %% - > **gras** *italique*)
+function md(src){
+  const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+  let h="",ul=false;const close=()=>{if(ul){h+="</ul>";ul=false}};
+  for(const raw of src.split("\n")){const l=raw.trim();
+    if(l.startsWith("- ")){if(!ul){h+="<ul>";ul=true}h+=`<li>${inl(l.slice(2))}</li>`;continue}
+    close();if(!l)continue;
+    if(l.startsWith("# "))h+=`<h1>${inl(l.slice(2))}</h1>`;
+    else if(l.startsWith("%% "))h+=`<p class="sub">${inl(l.slice(3))}</p>`;
+    else if(l.startsWith("## "))h+=`<h2>${inl(l.slice(3))}</h2>`;
+    else if(l.startsWith("> "))h+=`<blockquote>${inl(l.slice(2))}</blockquote>`;
+    else h+=`<p>${inl(l)}</p>`}
+  close();return h;
+}
+
+function show(v){for(const s of["lock","home","detail"])$(s).hidden=s!==v;$("back").hidden=v!=="detail";$("gear").hidden=v==="lock"}
+function header(t,s){$("htitle").innerHTML=esc(t)+`<small>${esc(s)}</small>`}
+
+async function boot(){
+  if(!token){header("Darss","Mes cours, à écouter et à relire");show("lock");return}
+  $("homeMsg").textContent="Chargement…";show("home");
+  try{data=JSON.parse(await gh("cours.json"));data.cours.sort((a,b)=>b.date.localeCompare(a.date));
+    data.texts={};$("homeMsg").textContent="";
+    Promise.all(data.cours.map(c=>gh(c.fiche).then(t=>data.texts[c.id]=t).catch(()=>{}))).then(()=>{if(!$("home").hidden&&$("q").value)renderList()});
+    route();
+  }catch(e){
+    if(e.message==="auth"){$("lockMsg").innerHTML=`<span class="err">Ce jeton n'ouvre pas darss-cours (erreur ${e.code}). Vérifie l'accès au dépôt et la permission Contents.</span>`;show("lock")}
+    else $("homeMsg").textContent="Impossible de charger les cours. Vérifie ta connexion."}
+}
+
+function renderList(){
+  header("Darss",data.cours.length+" cours · "+data.cours.filter(c=>state[c.id]?.done).length+" écoutés");
+  const types=["Tous",...new Set(data.cours.map(c=>c.type))];
+  $("chips").innerHTML=types.length>2?types.map(t=>`<button class="chip" aria-pressed="${t===filter}" data-t="${esc(t)}">${esc(t)}</button>`).join(""):"";
+  const q=$("q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const L=data.cours.filter(c=>(filter==="Tous"||c.type===filter)&&(!q||norm(c.titre+" "+c.resume+" "+(data.texts[c.id]||"")).includes(q)));
+  $("list").innerHTML=L.map(c=>{const d=fdate(c.date),s=state[c.id]||{},p=s.done?100:s.dur?Math.round(100*s.pos/s.dur):0;
+    return `<a class="item" href="#${esc(c.id)}"><div class="day"><b>${d.j}</b><span>${d.m}</span></div><div>
+      <h3>${esc(c.titre)}</h3><div class="meta"><span class="tag${c.type!=="Cours"?" k":""}">${esc(c.type)}</span><span>${c.duree} min</span>${s.done?"<span>✓ écouté</span>":p?`<span>${p} % écouté</span>`:""}</div>
+      <p>${esc(c.resume)}</p>${p?`<div class="bar"><i style="width:${p}%"></i></div>`:""}</div></a>`}).join("")||`<p class="empty">Aucun cours ne correspond.</p>`;
+}
+
+async function openCourse(c){
+  cur=c;const d=fdate(c.date),a=$("aud");
+  header(c.titre,d.long+" · "+c.duree+" min");show("detail");scrollTo(0,0);
+  a.pause();a.hidden=true;$("speeds").hidden=true;$("loadBtn").hidden=false;$("loadBtn").disabled=false;
+  if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}
+  $("pinfo").textContent=c.type==="Cours"?"Enregistrement du cours":"Enregistrement · "+c.type;
+  $("pprog").textContent=(await inCache(c.audio))?"Disponible hors connexion":"";
+  $("doneBtn").textContent=state[c.id]?.done?"✓ Écouté (annuler)":"Marquer comme écouté";
+  $("offBtn").hidden=await inCache(c.audio);
+  $("fiche").innerHTML="<p class='msg'>Chargement de la fiche…</p>";
+  try{const t=data.texts[c.id]||await gh(c.fiche);data.texts[c.id]=t;if(cur===c)$("fiche").innerHTML=md(t)}
+  catch(e){$("fiche").innerHTML="<p class='msg'>Fiche indisponible pour le moment.</p>"}
+  if(await inCache(c.audio))loadAudio(false);
+}
+
+async function loadAudio(play=true){
+  const c=cur,a=$("aud");$("loadBtn").disabled=true;
+  try{const blob=await gh(c.audio,{type:"blob",onProg:n=>$("pprog").textContent="Téléchargement… "+(n/1048576).toFixed(1)+" Mo"});
+    if(cur!==c)return;
+    audioUrl=URL.createObjectURL(new Blob([blob],{type:"audio/mp4"}));a.src=audioUrl;
+    a.onloadedmetadata=()=>{const s=state[c.id];if(s?.pos&&!s.done&&s.pos<a.duration-5)a.currentTime=s.pos};
+    a.hidden=false;$("speeds").hidden=false;renderSpeeds();$("loadBtn").hidden=true;
+    $("pprog").textContent=(await inCache(c.audio))?"Disponible hors connexion":"";
+    if(play)a.play().catch(()=>{});
+  }catch(e){$("pprog").textContent=e.message==="auth"?"Accès refusé : vérifie le jeton.":"Échec du téléchargement, réessaie.";$("loadBtn").disabled=false}
+}
+
+const SPEEDS=[1,1.25,1.5,1.75,2];
+function renderSpeeds(){const r=Number(ls.get("darss-speed"))||1;$("aud").playbackRate=r;$("speeds").innerHTML=SPEEDS.map(s=>`<button aria-pressed="${s===r}" data-s="${s}">×${String(s).replace(".",",")}</button>`).join("")}
+
+function route(){
+  if(!data)return;const id=decodeURIComponent(location.hash.slice(1)),c=data.cours.find(x=>x.id===id);
+  if(c)openCourse(c);else{cur=null;$("aud").pause();show("home");renderList()}
+}
+
+// Événements
+$("tokForm").addEventListener("submit",e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;token=t;ls.set(TOK,t);$("lockMsg").textContent="";boot()});
+addEventListener("hashchange",route);
+$("back").onclick=()=>{location.hash=""};
+$("q").addEventListener("input",renderList);
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){filter=b.dataset.t;renderList()}});
+$("loadBtn").onclick=()=>loadAudio(true);
+$("speeds").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){ls.set("darss-speed",b.dataset.s);renderSpeeds()}});
+$("aud").addEventListener("play",renderSpeeds);
+let lastSave=0;
+$("aud").addEventListener("timeupdate",()=>{const a=$("aud");if(!cur||!a.duration)return;const now=Date.now();if(now-lastSave<4000)return;lastSave=now;
+  const s=state[cur.id]=state[cur.id]||{};s.pos=a.currentTime;s.dur=a.duration;if(a.duration-a.currentTime<20)s.done=true;saveState()});
+$("aud").addEventListener("ended",()=>{if(cur){(state[cur.id]=state[cur.id]||{}).done=true;saveState();$("doneBtn").textContent="✓ Écouté (annuler)"}});
+$("doneBtn").onclick=()=>{const s=state[cur.id]=state[cur.id]||{};s.done=!s.done;saveState();$("doneBtn").textContent=s.done?"✓ Écouté (annuler)":"Marquer comme écouté"};
+$("pdfBtn").onclick=async()=>{const b=$("pdfBtn"),c=cur;b.disabled=true;b.textContent="Ouverture…";
+  try{const blob=await gh(c.pdf,{type:"blob"});const u=URL.createObjectURL(new Blob([blob],{type:"application/pdf"}));const w=window.open(u,"_blank");if(!w){const a=document.createElement("a");a.href=u;a.download=c.id+".pdf";a.click()}}
+  catch(e){alert("Impossible d'ouvrir le PDF.")}b.disabled=false;b.textContent="Ouvrir la fiche PDF"};
+$("offBtn").onclick=async()=>{const b=$("offBtn"),c=cur;b.disabled=true;
+  try{await gh(c.audio,{type:"blob",keep:true,onProg:n=>b.textContent="Enregistrement… "+(n/1048576).toFixed(1)+" Mo"});await gh(c.pdf,{type:"blob",keep:true});b.hidden=true;$("pprog").textContent="Disponible hors connexion";if($("aud").hidden)loadAudio(false)}
+  catch(e){b.textContent="Échec, réessayer"}b.disabled=false};
+$("gear").onclick=()=>{$("setMsg").textContent="Jeton enregistré sur cet appareil. Dépôt lu : "+REPO+".";$("dlg").showModal?$("dlg").showModal():$("dlg").setAttribute("open","")};
+$("closeDlg").onclick=()=>$("dlg").close();
+$("clearCache").onclick=async()=>{try{await caches.delete(CACHE)}catch(e){}$("setMsg").textContent="Les cours hors connexion ont été supprimés de cet appareil."};
+$("logout").onclick=async()=>{ls.del(TOK);token="";data=null;try{await caches.delete(CACHE)}catch(e){}$("dlg").close();location.hash="";boot()};
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+boot();
+}
+</script>
+</body>
+</html>
