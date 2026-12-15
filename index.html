@@ -135,6 +135,9 @@ main{padding:0 0 calc(110px + env(safe-area-inset-bottom))}
 .fiche li{margin:6px 0}.fiche li::marker{color:var(--acc)}
 .fiche blockquote{margin:14px 0;background:var(--soft);border-radius:14px;padding:14px 16px;font-size:16.5px}
 .fiche blockquote b:first-child{color:var(--hd)}
+.fiche .g{border-bottom:1.5px dotted var(--acc);cursor:help}
+#gpop{position:fixed;z-index:60;max-width:min(320px,90vw);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#gpop b{color:var(--hd)}
 .note{font-size:13px;color:var(--mute);margin-top:14px;text-align:center}
 </style>
 <section id="detail" hidden>
@@ -233,6 +236,76 @@ function md(src){
   close();return h;
 }
 
+
+const GLOSS=[
+["fard|far[aâ]'?id","Fard","Acte obligatoire. Le délaisser annule l'acte ou est un péché."],
+["sunna|sunan","Sunna","Pratique régulière du Prophète (saws), recommandée sans être obligatoire."],
+["fad[iî]la|fad[aâ]'il","Fadîla","Acte méritoire, moins appuyé que la sunna."],
+["niyya","Niyya","L'intention, qui se situe dans le cœur."],
+["dalk","Dalk","Frotter le membre avec la main en le lavant (obligatoire chez les Malikites)."],
+["muw[aâ]l[aâ]t|fawr","Muwâlât / fawr","Enchaîner les gestes sans longue interruption."],
+["tart[iî]b","Tartîb","Respecter l'ordre des actes."],
+["tuma'?n[iî]na","Tuma'nîna","Tranquillité : laisser les membres se stabiliser dans chaque pilier."],
+["i'?tid[aâ]l","I'tidâl","Se tenir bien droit après l'inclinaison ou entre les prosternations."],
+["ruk[uû]'?","Rukû'","L'inclinaison dans la prière."],
+["suj[uû]d","Sujûd","La prosternation."],
+["qiy[aâ]m","Qiyâm","La station debout dans la prière."],
+["takb[iî]r(?:at al-ihr[aâ]m)?","Takbîr","Dire « Allâhu akbar ». Le takbîr d'entrée (takbîrat al-ihrâm) ouvre la prière."],
+["istift[aâ]h","Istiftâh","Invocation d'ouverture dite après le takbîr d'entrée."],
+["ghusl","Ghusl","Le grand lavage de tout le corps."],
+["wud[uû]'?","Wudû'","Les ablutions."],
+["jan[aâ]ba","Janâba","État d'impureté majeure après un rapport ou une émission séminale."],
+["had[aâ]th","Hadath","Impureté rituelle, levée par les ablutions ou le ghusl."],
+["khabath","Khabath","Impureté matérielle (urine, sang…) sur le corps, le vêtement ou le lieu."],
+["'awra","'Awra","Les parties du corps à couvrir."],
+["sutra","Sutra","Objet posé devant soi pour que personne ne passe devant pendant la prière."],
+["madmada","Madmada","Se rincer la bouche."],
+["istinsh[aâ]q","Istinshâq","Aspirer l'eau par le nez."],
+["istinth[aâ]r","Istinthâr","Rejeter l'eau du nez."],
+["mas'?h","Mas'h","Passer les mains mouillées (sur la tête, les oreilles, les chaussettes)."],
+["siw[aâ]k","Siwâk","Bâtonnet pour se nettoyer les dents."],
+["nifas|nif[aâ]s","Nifâs","Les lochies, saignements après l'accouchement."],
+["isti[hḥ][aâ]da","Istihâda","Saignement hors des règles (métrorragie)."],
+["istikh[aâ]ra","Istikhâra","Prière de consultation avant une décision."],
+["dhikr|adhkar","Dhikr","Le rappel d'Allah par des formules et invocations."],
+["du'?[aâ]'?","Du'â'","L'invocation, la demande adressée à Allah."],
+["khutba","Khutba","Le prêche, notamment celui du vendredi."],
+["dars","Dars","Un cours, une leçon."],
+["fiqh","Fiqh","La jurisprudence : les règles pratiques de la religion."],
+["madhhab","Madhhab","École juridique (malikite, hanafite, chafiite, hanbalite)."],
+["hadith qudsi","Hadith qudsi","Parole d'Allah rapportée par le Prophète (saws), hors Coran."],
+["hawâ|hawa","Hawâ","Le penchant, la passion de l'âme."],
+["ikhl[aâ]s","Ikhlâs","La sincérité : agir pour Allah seul."],
+["tawakkul","Tawakkul","S'en remettre à Allah tout en prenant les moyens."],
+["asb[aâ]b","Asbâb","Les causes, les moyens à prendre."],
+["ta'w[iî]l","Ta'wîl","Interpréter un texte selon un sens possible de la langue."],
+["tafw[iî]d","Tafwîd","Affirmer un attribut d'Allah sans en préciser le sens."],
+["qat'[iî]","Qat'î","Texte au sens catégorique, sans interprétation possible."],
+["zann[iî]","Zannî","Texte au sens probable, admettant plusieurs lectures."],
+["mur[aâ]'[aâ]t al-khil[aâ]f","Murâ'ât al-khilâf","Tenir compte de la divergence pour que l'acte soit valide selon tous les avis."],
+["'amal ahl al-mad[iî]na","'Amal ahl al-Madîna","La pratique des gens de Médine, source du droit malikite."],
+["sadl","Sadl","Prier les bras le long du corps."],
+["qabd","Qabd","Prier la main droite posée sur la gauche."],
+["nafl","Nafl","Acte surérogatoire, en plus des obligations."],
+["witr","Witr","Prière impaire de la nuit."],
+["tasb[iî]h","Tasbîh","Dire « subhâna-Llâh », glorifier Allah."],
+["ridw[aâ]n","Ridwân","L'agrément, la satisfaction d'Allah."],
+["bas[iî]ra","Basîra","La clairvoyance du cœur."],
+["furq[aâ]n","Furqân","Le discernement entre le vrai et le faux."]
+];
+const GRE=new RegExp("(^|[^\\p{L}'])("+GLOSS.map(g=>g[0]).join("|")+")(?![\\p{L}])","giu");
+const GFIND=w=>{const n=w.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();return GLOSS.find(g=>new RegExp("^(?:"+g[0]+")$","iu").test(w)||new RegExp("^(?:"+g[0].normalize("NFD").replace(/[̀-ͯ]/g,"")+")$","iu").test(n))};
+function gloss(el){const seen=new Set();const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+  for(const n of ns){if(n.parentNode.closest("h2,.g"))continue;const t=n.nodeValue;GRE.lastIndex=0;if(!GRE.test(t))continue;
+    const f=document.createDocumentFragment();let i=0;t.replace(GRE,(m,p,w,o)=>{const g=GFIND(w);if(!g||seen.has(g[1]))return m;seen.add(g[1]);
+      f.append(t.slice(i,o+p.length));const s=document.createElement("span");s.className="g";s.tabIndex=0;s.textContent=w;s.dataset.k=GLOSS.indexOf(g);f.append(s);i=o+m.length;return m});
+    if(i){f.append(t.slice(i));n.replaceWith(f)}}}
+function gpop(e){const s=e.target.closest(".g");let p=$("gpop");if(!s){if(p)p.remove();return}
+  const g=GLOSS[s.dataset.k];if(!p){p=document.createElement("div");p.id="gpop";document.body.append(p)}
+  p.innerHTML="<b>"+esc(g[1])+"</b> : "+esc(g[2]);const r=s.getBoundingClientRect();
+  p.style.left=Math.max(8,Math.min(r.left,innerWidth-p.offsetWidth-8))+"px";p.style.top=(r.bottom+8+p.offsetHeight>innerHeight?r.top-p.offsetHeight-8:r.bottom+8)+"px"}
+document.addEventListener("click",gpop);document.addEventListener("scroll",()=>{const p=$("gpop");if(p)p.remove()},true);
+
 function show(v){for(const s of["lock","home","detail"])$(s).hidden=s!==v;$("back").hidden=v!=="detail";$("brand").hidden=v==="detail";$("sp").hidden=v!=="detail";$("gear").hidden=v==="lock";updMini()}
 function hero(t,s){$("htitle").textContent=t;$("hsub").textContent=s}
 
@@ -273,7 +346,7 @@ async function openCourse(c){
   syncPlayer();setDone();
   const off=await inCache(c.audio);$("offBtn").setAttribute("aria-pressed",off);$("offBtn").querySelector("span").textContent=off?"Disponible hors ligne":"Hors connexion";
   $("fiche").innerHTML="<p class='msg'>Chargement de la fiche…</p>";
-  try{const t=data.texts[c.id]||await gh(c.fiche);data.texts[c.id]=t;if(cur===c)$("fiche").innerHTML=md(t)}catch(e){$("fiche").innerHTML="<p class='msg'>Fiche indisponible pour le moment.</p>"}
+  try{const t=data.texts[c.id]||await gh(c.fiche);data.texts[c.id]=t;if(cur===c){$("fiche").innerHTML=md(t);gloss($("fiche"))}}catch(e){$("fiche").innerHTML="<p class='msg'>Fiche indisponible pour le moment.</p>"}
 }
 
 // Lecteur
